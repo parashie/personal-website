@@ -23,9 +23,20 @@ function isDark() {
 }
 
 // ---------- Intro screen ----------
-// Show only the name and the "Get to know me" button at first.
+// Show only the name and the "Get to know me" button, but only until the
+// visitor has clicked it once; after that, later visits open the full page.
 // Added here (not in the HTML) so visitors without JavaScript see the whole page.
-root.classList.add("intro");
+function introSeen() {
+  try {
+    return localStorage.getItem("introSeen") === "yes";
+  } catch {
+    return false;
+  }
+}
+
+if (!introSeen()) {
+  root.classList.add("intro");
+}
 
 // ---------- Everything that needs the page loaded ----------
 document.addEventListener("DOMContentLoaded", () => {
@@ -33,6 +44,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const introButton = document.querySelector("[data-intro-button]");
   introButton.addEventListener("click", () => {
     root.classList.remove("intro");
+    try {
+      localStorage.setItem("introSeen", "yes");
+    } catch {
+      // Storage blocked (e.g. private mode): they'll see the intro again next time.
+    }
     document.querySelector('[data-show="work"]').focus();
   });
 
@@ -62,6 +78,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const buttons = document.querySelectorAll("[data-show]");
 
   function show(name) {
+    // Lets CSS change things outside the sections, like the Spotify line under the name.
+    root.dataset.view = name;
+
     for (const button of buttons) {
       const id = button.dataset.show;
       document.getElementById(id).hidden = id !== name;
@@ -74,4 +93,96 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   show("work");
+
+  setUpNowPlaying();
 });
+
+// ---------- Spotify: now playing ----------
+// The Worker (in the separate now-playing project) keeps the Spotify secrets
+// and returns { isPlaying, title, artist, albumArt, url } as JSON.
+const NOW_PLAYING_URL = "https://now-playing.parashie.workers.dev";
+// Spotify can't push changes to us, so we ask again every few seconds.
+const REFRESH_EVERY_MS = 10 * 1000;
+
+function setUpNowPlaying() {
+  // Every element with data-now-playing shows the same song:
+  // the text line under my name and the card in "The real me".
+  const widgets = [...document.querySelectorAll("[data-now-playing]")].map(setUpWidget);
+  if (widgets.length === 0) return;
+
+  let loading = false;
+
+  async function update() {
+    if (loading) return; // a slow request is still running; don't start another
+    loading = true;
+
+    try {
+      // no-store: always ask the Worker, never reuse an old answer from the browser cache.
+      const res = await fetch(NOW_PLAYING_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Worker returned ${res.status}`);
+
+      const song = await res.json();
+      if (!song.title || !song.url?.startsWith("https://open.spotify.com/")) {
+        throw new Error("Unexpected response");
+      }
+
+      for (const widget of widgets) widget.render(song);
+    } catch {
+      // Keep showing the last song we got. If we never got one, everything stays hidden.
+    } finally {
+      loading = false;
+    }
+  }
+
+  update();
+
+  // Check for a new song every few seconds, but only while the tab is visible,
+  // and once right away when the visitor comes back to the tab.
+  setInterval(() => {
+    if (!document.hidden) update();
+  }, REFRESH_EVERY_MS);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) update();
+  });
+}
+
+// Finds the pieces inside one widget and returns a render(song) function for it.
+function setUpWidget(box) {
+  const label = box.querySelector("[data-np-label]");
+  const link = box.querySelector("[data-np-link]");
+  const title = box.querySelector("[data-np-title]");
+  const artist = box.querySelector("[data-np-artist]");
+
+  // Only widgets marked data-np-art get album art. The image is created here,
+  // not in the HTML, because an <img> needs a src. alt is empty because the
+  // title and artist next to it already say what it is.
+  let art = null;
+  if (box.hasAttribute("data-np-art")) {
+    art = document.createElement("img");
+    art.alt = "";
+    art.width = 64;
+    art.height = 64;
+    link.prepend(art);
+  }
+
+  return {
+    render(song) {
+      label.textContent = song.isPlaying ? "Now playing" : "Last played";
+      title.textContent = song.title;
+      artist.textContent = song.artist;
+      link.href = song.url;
+
+      if (art) {
+        if (song.albumArt) {
+          art.src = song.albumArt;
+          art.hidden = false;
+        } else {
+          art.hidden = true;
+        }
+      }
+
+      box.hidden = false;
+    },
+  };
+}

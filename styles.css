@@ -158,6 +158,61 @@ details ul {
   margin-top: 0.25rem;
 }
 
+/* ---------- Spotify now playing ----------
+   Under my name: one quiet line of text, only with "The work me".
+   ("The real me" has the card with album art instead.) */
+.now-playing-line {
+  margin: 0;
+  font-size: 0.9375rem;
+  opacity: 0.75;
+}
+
+:root[data-view="real"] .now-playing-line {
+  display: none;
+}
+
+/* In "The real me": a small outlined card, album art on the left,
+   title and artist on the right. */
+.now-playing {
+  margin: 1.5rem 0;
+  padding: 0.75rem;
+  border: 1px solid;
+}
+
+.now-playing-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.now-playing-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.now-playing-track img {
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.now-playing-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.now-playing-title {
+  font-weight: bold;
+}
+
+.now-playing-track:hover .now-playing-title,
+.now-playing-track:focus-visible .now-playing-title {
+  text-decoration: underline;
+}
+
 footer {
   margin-top: 3rem;
   padding-top: 1rem;

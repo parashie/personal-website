@@ -12,6 +12,11 @@
   <header>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Dark mode</button>
     <h1>Parash Khanal</h1>
+    <!-- Text-only Spotify line, shown with "The work me". Filled in by script.js. -->
+    <p class="now-playing-line" data-now-playing hidden>
+      <span data-np-label>Now playing</span>:
+      <a data-np-link><span data-np-title></span> by <span data-np-artist></span></a>
+    </p>
     <button type="button" class="intro-button" data-intro-button>Get to know me</button>
     <p>Computer Science student at James Madison University, aiming for data engineering and fintech. I turn raw data into something people can use, and I photograph cities.</p>
 
@@ -162,6 +167,21 @@
         you can probably find me at a local show. I believe music helps people connect, while being
         able to tell beautiful narratives and raw emotions.
       </p>
+
+      <!--
+        What I'm listening to on Spotify, with album art (data-np-art).
+        Like the line under my name, it's hidden until script.js loads a song
+        from the Worker, so it stays hidden with JavaScript off or if the request fails.
+      -->
+      <aside class="now-playing" data-now-playing data-np-art hidden>
+        <p class="now-playing-label" data-np-label>Now playing</p>
+        <a class="now-playing-track" data-np-link>
+          <span class="now-playing-text">
+            <span class="now-playing-title" data-np-title></span>
+            <span data-np-artist></span>
+          </span>
+        </a>
+      </aside>
 
       <!--
         HOW TO ADD NOTES TO A SHOW

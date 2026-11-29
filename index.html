@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parash</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <h1>Parash</h1>
@@ -22,23 +24,5 @@
     <h2>The real me</h2>
     <p>What I do for fun and what I care about outside of work.</p>
   </section>
-
-  <script>
-    const buttons = document.querySelectorAll("[data-show]");
-
-    function show(name) {
-      for (const button of buttons) {
-        const id = button.dataset.show;
-        document.getElementById(id).hidden = id !== name;
-        button.setAttribute("aria-pressed", String(id === name));
-      }
-    }
-
-    for (const button of buttons) {
-      button.addEventListener("click", () => show(button.dataset.show));
-    }
-
-    show("work");
-  </script>
 </body>
 </html>

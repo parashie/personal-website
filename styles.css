@@ -99,6 +99,44 @@ button {
   font-size: 0.875rem;
 }
 
+/* ---------- Intro screen ----------
+   While the page has the "intro" class, show only the name and the
+   "Get to know me" button, centered on the screen. */
+.intro-button {
+  display: none;
+}
+
+.intro .intro-button {
+  display: inline-block;
+}
+
+.intro main,
+.intro footer,
+.intro header > p {
+  display: none;
+}
+
+.intro header {
+  min-height: calc(100svh - 6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  margin: 0;
+}
+
+.intro .theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
 dt {
   font-weight: bold;
 }

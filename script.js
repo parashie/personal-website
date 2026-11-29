@@ -22,8 +22,20 @@ function isDark() {
   return systemDark.matches;
 }
 
+// ---------- Intro screen ----------
+// Show only the name and the "Get to know me" button at first.
+// Added here (not in the HTML) so visitors without JavaScript see the whole page.
+root.classList.add("intro");
+
 // ---------- Everything that needs the page loaded ----------
 document.addEventListener("DOMContentLoaded", () => {
+  // "Get to know me" reveals the rest of the page.
+  const introButton = document.querySelector("[data-intro-button]");
+  introButton.addEventListener("click", () => {
+    root.classList.remove("intro");
+    document.querySelector('[data-show="work"]').focus();
+  });
+
   // Theme button
   const themeButton = document.querySelector("[data-theme-toggle]");
 

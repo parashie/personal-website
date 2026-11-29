@@ -3,26 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Parash</title>
+  <title>Parash Khanal</title>
+  <meta name="description" content="Parash Khanal: Computer Science and Data Analytics student at James Madison University, aiming for data engineering and fintech.">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <h1>Parash</h1>
+  <header>
+    <h1>Parash Khanal</h1>
+    <p>Computer Science student at James Madison University, aiming for data engineering and fintech. I turn raw data into something people can use, and I photograph cities.</p>
 
-  <p>
-    <button type="button" data-show="work" aria-pressed="true">The work me</button>
-    <button type="button" data-show="real" aria-pressed="false">The real me</button>
-  </p>
+    <p>
+      <button type="button" data-show="work" aria-pressed="true">The work me</button>
+      <button type="button" data-show="real" aria-pressed="false">The real me</button>
+    </p>
+  </header>
 
-  <section id="work">
-    <h2>The work me</h2>
-    <p>What I study, what I build, and what I'm looking for.</p>
-  </section>
+  <main>
+    <section id="work">
+      <h2>The work me</h2>
+      <p>
+        I'm studying Computer Science with a minor in Data Analytics at James Madison University,
+        graduating in May 2028. I like taking messy data, cleaning it, moving it where it needs to
+        go, and turning it into something people can make decisions with.
+      </p>
 
-  <section id="real">
-    <h2>The real me</h2>
-    <p>What I do for fun and what I care about outside of work.</p>
-  </section>
+      <h3>What I'm looking for</h3>
+      <p>Internships in data engineering, or software and data roles in financial technology.</p>
+
+      <h3>Projects</h3>
+
+      <article>
+        <h4>U.S. Agricultural Production</h4>
+        <p><small>R, tidyverse, ggplot2 · Fall 2025</small></p>
+        <p>
+          Cleaned and analyzed more than 60 years of FAOSTAT time-series data (1961–2023) on four
+          U.S. crops, tracking trends in output, land use and yield efficiency.
+        </p>
+      </article>
+
+      <article>
+        <h4>Principal Component Analysis on Michigan Soil</h4>
+        <p><small>R, ggplot2 · Fall 2025</small></p>
+        <p>
+          Cleaned a multi-variable soil dataset and used PCA, the same technique used to find risk
+          factors in financial data, to show how nutrients, contaminants and organic carbon relate.
+        </p>
+      </article>
+
+      <article>
+        <h4>Playlist Generator</h4>
+        <p><small>Python, Last.fm API · Fall 2024</small></p>
+        <p>
+          Pulls track data from the Last.fm API, cleans it, and assembles playlists that match chosen
+          tags and a target length using set operations and a greedy selection algorithm.
+        </p>
+      </article>
+
+      <article>
+        <h4>Last.fm Music Search</h4>
+        <p><small>JavaScript, HTML, CSS, Last.fm API · Fall 2026</small></p>
+        <p>
+          A team web app that queries the Last.fm REST API for artists, albums and tracks, with full
+          create, read, update and delete for saved lists, persisted in the browser. Responsive from
+          phone to desktop, with form validation and full keyboard accessibility.
+        </p>
+      </article>
+
+      <article>
+        <h4>Tower Defense Strategy Game</h4>
+        <p><small>JavaScript, p5.js, Git · Fall 2026</small></p>
+        <p>
+          Built by a six-person team in one-week Scrum sprints with user stories, story points and a
+          GitHub Projects board, deploying a playable build every sprint. I built the pause and
+          game-speed controls and the live squad stats panel, and designed the three playable factions.
+        </p>
+      </article>
+
+      <h3>Leadership</h3>
+      <p>
+        <strong>JMU Vietnamese Student Association</strong>: Senior Advisor (2026–present),
+        Historian (2025–2026). I built an attendance-tracking pipeline that collects data with
+        Google Forms, stores it in Sheets and processes it with Apps Script. It contributed to an
+        80% increase in member retention for an event.
+      </p>
+
+      <h3>Skills</h3>
+      <dl>
+        <dt>Languages</dt>
+        <dd>Python, Java, R, JavaScript, HTML, CSS, Google Apps Script</dd>
+        <dt>Data</dt>
+        <dd>tidyverse, dplyr, ggplot2, data cleaning, statistical analysis, PCA, data visualization</dd>
+        <dt>Engineering</dt>
+        <dd>REST APIs, Git, GitHub, CI with GitHub Actions, Agile/Scrum, responsive and accessible web design</dd>
+      </dl>
+    </section>
+
+    <section id="real">
+      <h2>The real me</h2>
+      <p>
+        I love photography, and I think cities have amazing stories to tell: in their streets,
+        their buildings, and the people moving through them. Someday I want to move to one and
+        spend my time finding those stories.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Find me</h2>
+    <ul>
+      <li><a href="https://github.com/parashie">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/parashk">LinkedIn</a></li>
+    </ul>
+  </footer>
 </body>
 </html>

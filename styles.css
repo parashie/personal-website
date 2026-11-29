@@ -150,6 +150,14 @@ summary {
   cursor: pointer;
 }
 
+details h4 {
+  margin-top: 1rem;
+}
+
+details ul {
+  margin-top: 0.25rem;
+}
+
 footer {
   margin-top: 3rem;
   padding-top: 1rem;

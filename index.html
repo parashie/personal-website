@@ -7,6 +7,38 @@
 </head>
 <body>
   <h1>Parash</h1>
-  <p>Hi, I'm Parash.</p>
+
+  <p>
+    <button type="button" data-show="work" aria-pressed="true">The work me</button>
+    <button type="button" data-show="real" aria-pressed="false">The real me</button>
+  </p>
+
+  <section id="work">
+    <h2>The work me</h2>
+    <p>What I study, what I build, and what I'm looking for.</p>
+  </section>
+
+  <section id="real">
+    <h2>The real me</h2>
+    <p>What I do for fun and what I care about outside of work.</p>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-show]");
+
+    function show(name) {
+      for (const button of buttons) {
+        const id = button.dataset.show;
+        document.getElementById(id).hidden = id !== name;
+        button.setAttribute("aria-pressed", String(id === name));
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => show(button.dataset.show));
+    }
+
+    show("work");
+  </script>
 </body>
 </html>

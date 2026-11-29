@@ -1,6 +1,28 @@
-/* Follows the visitor's light or dark setting. */
+/* Light theme: cream background, warm near-black text. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --bg: #f5efe3;
+  --text: #2a2520;
+}
+
+/* Dark theme: chosen with the button... */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171513;
+  --text: #ebe6dd;
+}
+
+/* ...or, until the visitor picks one, when their device is set to dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171513;
+    --text: #ebe6dd;
+  }
+}
+
+a {
+  color: inherit;
 }
 
 [hidden] {
@@ -8,6 +30,8 @@
 }
 
 body {
+  background: var(--bg);
+  color: var(--text);
   max-width: 40rem;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
@@ -44,14 +68,18 @@ article p {
   margin: 0.25rem 0;
 }
 
-/* Tools, dates and venues: a little quieter than the main text. */
-small,
+/* The line under each title (tools, dates, positions, venues):
+   a little quieter than the main text. */
 article h4 + p {
   opacity: 0.75;
 }
 
-/* The work me / real me buttons. */
-.switch button {
+small {
+  font-size: 0.9375rem;
+}
+
+/* All buttons: outlined, filled in when switched on. */
+button {
   font: inherit;
   padding: 0.3rem 0.8rem;
   border: 1px solid currentColor;
@@ -61,8 +89,14 @@ article h4 + p {
 }
 
 .switch button[aria-pressed="true"] {
-  background: CanvasText;
-  color: Canvas;
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* The theme button sits in the top-right corner. */
+.theme-toggle {
+  float: right;
+  font-size: 0.875rem;
 }
 
 dt {

@@ -83,11 +83,13 @@ document.addEventListener("DOMContentLoaded", () => {
   systemDark.addEventListener("change", updateThemeButton);
   updateThemeButton();
 
-  // Work me / real me switch
+  // Work / Personal interests switch
+  // (Their ids are "work" and "real": "real" is from when it was called "The real me",
+  // kept so links to /#real that were already shared still work.)
   const buttons = document.querySelectorAll("[data-show]");
 
   function show(name) {
-    // Lets CSS change things outside the sections, like the Spotify line under the name.
+    // Lets CSS change things outside the sections, like the Spotify line or box under the name.
     root.dataset.view = name;
 
     for (const button of buttons) {
@@ -111,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // On load: open the section the URL asks for, or "The work me" by default.
+  // On load: open the section the URL asks for, or Work by default.
   const linked = sectionFromUrl();
   show(linked ?? "work");
   if (linked) {
@@ -176,9 +178,25 @@ const REFRESH_EVERY_MS = 10 * 1000;
 
 function setUpNowPlaying() {
   // Every element with data-now-playing shows the same song:
-  // the text line under my name and the card in "The real me".
+  // the one-line version and the box with album art, both under my name.
   const widgets = [...document.querySelectorAll("[data-now-playing]")].map(setUpWidget);
   if (widgets.length === 0) return;
+
+  // The box shows by default. Collapse swaps it for the one-line version, and Expand
+  // swaps back. The two buttons are in different elements, and the one just clicked
+  // disappears, so move keyboard focus to the other one instead of losing it.
+  const expand = document.querySelector("[data-np-expand]");
+  const collapse = document.querySelector("[data-np-collapse]");
+  if (expand && collapse) {
+    collapse.addEventListener("click", () => {
+      root.dataset.npCollapsed = "";
+      expand.focus();
+    });
+    expand.addEventListener("click", () => {
+      delete root.dataset.npCollapsed;
+      collapse.focus();
+    });
+  }
 
   let loading = false;
 

@@ -195,26 +195,10 @@
         </a>
       </aside>
 
-      <!--
-        HOW TO ADD NOTES TO A SHOW
-        Each show is an <article>. To write about it, replace its "Notes" comment
-        with one or more paragraphs, for example:
-          <p>Favorite moment: ...</p>
-          <p>Photos: ...</p>
-
-        HOW TO ADD A NEW SHOW
-        Copy an <article> block and change the artist, venue, city and date.
-        Past shows go at the top of "Concerts I've been to" (newest first).
-        When an upcoming show has happened, move its <article> there.
-      -->
-
       <h3>Upcoming shows</h3>
 
-      <article>
-        <h4>Toomanystrikers</h4>
-        <p>World Tour · The Fillmore, Silver Spring, MD · <time datetime="2026-11-29">November 29, 2026</time></p>
-        <!-- Notes: -->
-      </article>
+      <div data-shows="upcoming">
+      <p data-no-upcoming hidden>Nothing booked right now. Check back soon.</p>
 
       <article>
         <h4>Daine</h4>
@@ -245,31 +229,56 @@
         <p>HALO Tour · BERHTA, Washington, DC · <time datetime="2027-03-12">March 12, 2027</time></p>
         <!-- Notes: -->
       </article>
+      </div>
 
       <h3>Concerts I've been to</h3>
+
+      <div data-shows="past">
+      <article>
+        <h4>Toomanystrikers</h4>
+        <p>World Tour · The Fillmore, Silver Spring, MD · <time datetime="2026-11-29">November 29, 2026</time></p>
+        <p>
+          The music was good, but I was a bit disappointed in the Fillmore's management and the lack
+          of an age limit.
+        </p>
+      </article>
 
       <article>
         <h4>James Ivy</h4>
         <p>Songbyrd, Washington, DC · <time datetime="2026-11-22">November 22, 2026</time></p>
-        <!-- Notes: -->
+        <p>
+          Beautiful album. I was so excited to see James Ivy live, especially after listening through
+          his whole discography. It was really refreshing to hear someone like him after the huge
+          hyperpop wave (which, of course, I still love).
+        </p>
       </article>
 
       <article>
         <h4>Frost Children</h4>
         <p>BERHTA, Washington, DC · <time datetime="2026-11-14">November 14, 2026</time></p>
-        <!-- Notes: -->
+        <p>
+          An amazing performance from the electronic duo. They'd been on my bucket list for a while,
+          and I'm excited to hopefully see them again at Frost Fest.
+        </p>
       </article>
 
       <article>
         <h4>Juelz</h4>
         <p>Dramatica Tour · BETTE @ BERHTA, Washington, DC · <time datetime="2026-11-13">November 13, 2026</time></p>
-        <!-- Notes: -->
+        <p>
+          A spontaneous show. I bought tickets without really listening to Juelz first, but I was
+          pleasantly surprised. The crowd was awesome, the music was great, and it was so cool to
+          hear Clutch remixed live.
+        </p>
       </article>
 
       <article>
         <h4>Madeon</h4>
         <p>Victory Live · Echostage, Washington, DC · <time datetime="2026-11-07">November 7, 2026</time></p>
-        <!-- Notes: -->
+        <p>
+          Genuinely one of the most life-changing shows I've been to, from the music to the visuals
+          to the crowd. I rewatch my videos from the show at least once a day without fail.
+        </p>
       </article>
 
       <article>
@@ -299,9 +308,12 @@
       <article>
         <h4>Joji</h4>
         <p>Pandemonium Tour · Capital One Arena, Washington, DC · <time datetime="2023-11-01">November 1, 2023</time></p>
-        <p>My first concert.</p>
-        <!-- Notes: -->
+        <p>
+          My first concert. I've been a fan of Joji for as long as I can remember, so having his show
+          be my first was something really special.
+        </p>
       </article>
+      </div>
     </section>
   </main>
 

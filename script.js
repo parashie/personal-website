@@ -94,8 +94,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   show("work");
 
+  movePastShows();
   setUpNowPlaying();
 });
+
+// ---------- Concerts: keep "Upcoming shows" up to date ----------
+// Any upcoming show whose date has passed is moved to the top of
+// "Concerts I've been to", so the lists never go stale.
+// A show stays "upcoming" for the whole day it's on.
+function movePastShows() {
+  const upcoming = document.querySelector('[data-shows="upcoming"]');
+  const past = document.querySelector('[data-shows="past"]');
+  if (!upcoming || !past) return;
+
+  // Today's date in the visitor's time zone, written like the datetime
+  // attributes (YYYY-MM-DD). Dates in that format sort correctly as text,
+  // so "2026-11-29" < "2026-11-30" works without converting to Date objects.
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  // Upcoming shows are listed soonest first. Putting each past one at the top
+  // of the past list in that order leaves the most recent show on top.
+  for (const show of upcoming.querySelectorAll("article")) {
+    const date = show.querySelector("time")?.getAttribute("datetime");
+    if (date && date < today) {
+      past.prepend(show);
+    }
+  }
+
+  // If every upcoming show has happened, say so instead of leaving an empty list.
+  const noUpcoming = upcoming.querySelector("[data-no-upcoming]");
+  if (noUpcoming) {
+    noUpcoming.hidden = upcoming.querySelector("article") !== null;
+  }
+}
 
 // ---------- Spotify: now playing ----------
 // The Worker (in the separate now-playing project) keeps the Spotify secrets

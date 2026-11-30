@@ -78,6 +78,35 @@ small {
   font-size: 0.9375rem;
 }
 
+/* ---------- Project links ----------
+   The row of links under a project's description ("Play it", "Source"):
+   small outlined boxes like the buttons, filled in on hover or keyboard focus. */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.project-links a {
+  font-size: 0.875rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  text-decoration: none;
+}
+
+/* An arrow after each link to show it goes to another site.
+   The text after the "/" is what screen readers say instead: nothing. */
+.project-links a::after {
+  content: " ↗" / "";
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+}
+
 /* All buttons: outlined, filled in when switched on. */
 button {
   font: inherit;

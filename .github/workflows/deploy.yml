@@ -23,10 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Only the files listed here are published. A new file the page uses
+      # (an image, a font, another page) must be added to this list too.
       - name: Collect site files
         run: |
           mkdir _site
           cp index.html styles.css script.js _site/
+          cp favicon.svg apple-touch-icon.png og-image.png _site/
 
       - uses: actions/configure-pages@v5
 

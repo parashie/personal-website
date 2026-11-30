@@ -34,7 +34,16 @@ function introSeen() {
   }
 }
 
-if (!introSeen()) {
+// ---------- Section links ----------
+// /#work and /#real open that section directly.
+// Returns "work" or "real" if the URL asks for one, otherwise null.
+function sectionFromUrl() {
+  const name = location.hash.slice(1); // "#real" -> "real"
+  return name === "work" || name === "real" ? name : null;
+}
+
+// Someone following a link to a section wants that content, so skip the intro for them.
+if (!introSeen() && !sectionFromUrl()) {
   root.classList.add("intro");
 }
 
@@ -89,10 +98,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   for (const button of buttons) {
-    button.addEventListener("click", () => show(button.dataset.show));
+    button.addEventListener("click", () => {
+      const name = button.dataset.show;
+      show(name);
+
+      // Put the section in the address bar (/#real), so copying the URL shares this
+      // section and the back button returns to the other one. pushState changes the
+      // URL without jumping the page down to the section.
+      if (location.hash !== "#" + name) {
+        history.pushState(null, "", "#" + name);
+      }
+    });
   }
 
-  show("work");
+  // On load: open the section the URL asks for, or "The work me" by default.
+  const linked = sectionFromUrl();
+  show(linked ?? "work");
+  if (linked) {
+    // The browser may have tried to scroll there before the other section was hidden,
+    // so scroll again now that the layout is final.
+    document.getElementById(linked).scrollIntoView();
+  }
+
+  // The URL changed without a page load: the back/forward buttons, or a click on
+  // a link like <a href="#real">. Show whichever section the URL now names.
+  window.addEventListener("hashchange", () => {
+    const name = sectionFromUrl();
+    if (name) root.classList.remove("intro");
+    show(name ?? "work");
+  });
 
   movePastShows();
   setUpNowPlaying();

@@ -122,6 +122,47 @@ button {
   color: var(--bg);
 }
 
+/* Hover: a light tint of the text color, so it's clear the button is clickable.
+   (The switched-on button keeps its full fill: its rule above is more specific.) */
+button {
+  transition: background-color 0.15s, color 0.15s;
+}
+
+button:hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+/* Pressing a button nudges it down a pixel, like a real button. */
+button:active {
+  transform: translateY(1px);
+}
+
+/* Keyboard focus: a clear outline around whatever Tab has landed on.
+   :focus-visible only shows it for keyboard use, not mouse clicks.
+   var(--text), not currentColor: on the filled switch button the text is
+   the background color, so an outline in that color would be invisible. */
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+summary:hover {
+  text-decoration: underline;
+}
+
+/* Visitors who've asked their device for less motion get no fades or nudges. */
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+}
+
 /* The theme button sits in the top-right corner. */
 .theme-toggle {
   float: right;

@@ -229,28 +229,46 @@ details ul {
 }
 
 /* ---------- Spotify now playing ----------
-   Under my name: one quiet line of text, only with "The work me".
-   ("The real me" has the card with album art instead.) */
+   Both versions sit under my name, on Work and Personal interests alike.
+   The box with album art shows by default. Collapse swaps it for the one-line
+   version (script.js sets data-np-collapsed on the page), and Expand swaps back. */
 .now-playing-line {
   margin: 0;
   font-size: 0.9375rem;
   opacity: 0.75;
 }
 
-:root[data-view="real"] .now-playing-line {
+:root:not([data-np-collapsed]) .now-playing-line,
+:root[data-np-collapsed] .now-playing,
+.intro .now-playing {
   display: none;
 }
 
-/* In "The real me": a small outlined card, album art on the left,
+/* The small Expand / Collapse buttons. */
+.now-playing-toggle {
+  margin-left: 0.4rem;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+}
+
+/* The box: a small outlined card, album art on the left,
    title and artist on the right. */
 .now-playing {
-  margin: 1.5rem 0;
+  margin: 0.75rem 0 0;
   padding: 0.75rem;
   border: 1px solid;
 }
 
+/* "Now playing" on the left, Collapse on the right. */
+.now-playing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
 .now-playing-label {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-size: 0.875rem;
   opacity: 0.75;
 }

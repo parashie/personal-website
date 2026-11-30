@@ -10,7 +10,7 @@ Plain HTML, CSS, and JavaScript. No frameworks, no build step, no dependencies.
 
 - `index.html`: all page content
 - `styles.css`: styling, including light and dark themes
-- `script.js`: small interactions (theme toggle, intro screen shown on the first visit, "work me / real me" switch, Spotify "now playing")
+- `script.js`: small interactions (theme toggle, intro screen shown on the first visit, "Work / Personal interests" switch, Spotify "now playing")
 
 To run it locally, serve the folder and open http://localhost:5500:
 

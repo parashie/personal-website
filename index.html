@@ -32,23 +32,42 @@
   <header>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Dark mode</button>
     <h1>Parash Khanal</h1>
-    <!-- Text-only Spotify line, shown with "The work me". Filled in by script.js. -->
+    <!--
+      What I'm listening to on Spotify, in two forms. Both are hidden until script.js
+      loads a song, so they stay hidden with JavaScript off or if the request fails.
+        - The box with album art (data-np-art): shown by default, with a Collapse button.
+        - The one-line version: shown after Collapse, with an Expand button to bring the box back.
+      styles.css decides which one shows.
+    -->
     <p class="now-playing-line" data-now-playing hidden>
       <span data-np-label>Now playing</span>:
       <a data-np-link><span data-np-title></span> by <span data-np-artist></span></a>
+      <button type="button" class="now-playing-toggle" data-np-expand aria-expanded="false" aria-controls="now-playing-box">Expand</button>
     </p>
+    <aside class="now-playing" id="now-playing-box" data-now-playing data-np-art hidden>
+      <div class="now-playing-head">
+        <p class="now-playing-label" data-np-label>Now playing</p>
+        <button type="button" class="now-playing-toggle" data-np-collapse aria-expanded="true" aria-controls="now-playing-box">Collapse</button>
+      </div>
+      <a class="now-playing-track" data-np-link>
+        <span class="now-playing-text">
+          <span class="now-playing-title" data-np-title></span>
+          <span data-np-artist></span>
+        </span>
+      </a>
+    </aside>
     <button type="button" class="intro-button" data-intro-button>Get to know me</button>
     <p>Computer Science student at James Madison University, aiming for data engineering and fintech. I turn raw data into something people can use, and I photograph cities.</p>
 
     <p class="switch">
-      <button type="button" data-show="work" aria-pressed="true">The work me</button>
-      <button type="button" data-show="real" aria-pressed="false">The real me</button>
+      <button type="button" data-show="work" aria-pressed="true">Work</button>
+      <button type="button" data-show="real" aria-pressed="false">Personal interests</button>
     </p>
   </header>
 
   <main>
     <section id="work">
-      <h2>The work me</h2>
+      <h2>Work</h2>
       <p>
         I'm studying Computer Science with a minor in Data Analytics at James Madison University,
         graduating in May 2028. I like taking messy data, cleaning it, moving it where it needs to
@@ -211,8 +230,9 @@
       </details>
     </section>
 
+    <!-- The id stays "real" so links to /#real that are already shared keep working. -->
     <section id="real">
-      <h2>The real me</h2>
+      <h2>Personal interests</h2>
       <p>
         I love photography, and I think cities have amazing stories to tell: in their streets,
         their buildings, and the people moving through them. Someday I want to move to one and
@@ -220,21 +240,6 @@
         you can probably find me at a local show. I believe music helps people connect, while being
         able to tell beautiful narratives and raw emotions.
       </p>
-
-      <!--
-        What I'm listening to on Spotify, with album art (data-np-art).
-        Like the line under my name, it's hidden until script.js loads a song
-        from the Worker, so it stays hidden with JavaScript off or if the request fails.
-      -->
-      <aside class="now-playing" data-now-playing data-np-art hidden>
-        <p class="now-playing-label" data-np-label>Now playing</p>
-        <a class="now-playing-track" data-np-link>
-          <span class="now-playing-text">
-            <span class="now-playing-title" data-np-title></span>
-            <span data-np-artist></span>
-          </span>
-        </a>
-      </aside>
 
       <h3>Upcoming shows</h3>
 

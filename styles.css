@@ -483,6 +483,11 @@ footer h2 {
   margin-top: 0;
 }
 
+/* "The best way to reach me..." line: a little tighter to the heading and links. */
+footer p {
+  margin: 0.5rem 0;
+}
+
 footer ul {
   display: flex;
   gap: 1rem;

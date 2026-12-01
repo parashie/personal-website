@@ -282,29 +282,121 @@ details ul {
   margin-top: 0.25rem;
 }
 
-/* ---------- Collapsible projects ----------
-   Each project is a <details>: only its title shows until clicked.
-   Closed projects sit closer together, so the list is easy to scan. */
-article:has(> .project) {
-  margin: 0.6rem 0;
+/* ---------- Scroll progress bar ----------
+   A thin bar down the right edge of the screen that fills from the top as the
+   page is scrolled. script.js adds it and keeps --scroll (0 to 1) up to date. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--text);
+  opacity: 0.85;
+  transform: scaleY(var(--scroll, 0));
+  transform-origin: top;
+  pointer-events: none; /* never blocks clicks on the page underneath */
+  z-index: 10;
 }
 
-/* The title sits on the same line as the ▸ arrow.
-   (.project makes this beat the "details h4" rule above.) */
+/* Hidden while there's nothing to scroll, like the intro screen. */
+.scroll-progress[data-empty] {
+  display: none;
+}
+
+/* Thinner on phones, where the screen edge is precious. */
+@media (max-width: 600px) {
+  .scroll-progress {
+    width: 3px;
+  }
+}
+
+/* ---------- Collapsible projects ----------
+   Each project is a <details>: its title and skills always show, and the
+   description and links open on click. Projects are indented a little under
+   their heading ("Currently working on"), and closed ones sit close together
+   so the list is easy to scan. */
+article:has(> .project) {
+  margin: 0.75rem 0 0.75rem 1rem;
+}
+
+/* The clickable row: a ▸ arrow, then the title with the skills under it.
+   The browser's own arrow is replaced with one drawn here, so the skills line
+   up under the title instead of under the arrow. */
+.project summary {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  font-weight: normal;
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The arrow sits in a small square box. A square takes up the same room
+   however it's rotated, so turning the arrow can't push it into the title.
+   margin-top centers it on the title's first line (1.6 line height - 1 = 0.3). */
+.project summary::before {
+  content: "▸";
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.3em;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.15s;
+}
+
+/* The arrow turns to point down while the project is open. */
+.project[open] summary::before {
+  transform: rotate(90deg);
+}
+
+/* (.project makes this beat the "details h4" rule above.) */
 .project summary h4 {
-  display: inline;
   margin: 0;
 }
 
-/* The tools and dates line: quieter, like the line under other titles. */
-.project summary + p {
-  margin-top: 0.4rem;
+.project-title {
+  font-weight: bold;
+}
+
+/* The skills and dates: always visible, quieter, on their own line. */
+.project-skills {
+  display: block;
+  font-weight: normal;
   opacity: 0.75;
+}
+
+/* Hover underlines just the title, not the skills. */
+.project summary:hover {
+  text-decoration: none;
+}
+
+.project summary:hover .project-title {
+  text-decoration: underline;
+}
+
+/* The description and links line up with the title, not the arrow
+   (arrow box 1em + gap 0.5rem). */
+.project > :not(summary) {
+  margin-left: calc(1em + 0.5rem);
+}
+
+.project > summary + * {
+  margin-top: 0.5rem;
 }
 
 /* Breathing room under an open project before the next title. */
 .project[open] {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project summary::before {
+    transition: none;
+  }
 }
 
 /* ---------- Spotify now playing ----------

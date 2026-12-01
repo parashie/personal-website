@@ -156,7 +156,45 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   setUpNowPlaying();
+  setUpScrollProgress();
 });
+
+// ---------- Scroll progress bar ----------
+// A thin bar down the right edge that fills as the page is scrolled.
+// Created here (not in the HTML) because it only works with JavaScript.
+function setUpScrollProgress() {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true"); // purely visual: screen readers skip it
+  document.body.append(bar);
+
+  let queued = false;
+
+  function update() {
+    queued = false;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    bar.toggleAttribute("data-empty", scrollable <= 0);
+    if (scrollable > 0) {
+      const progress = Math.min(Math.max(window.scrollY / scrollable, 0), 1);
+      bar.style.setProperty("--scroll", progress.toFixed(4));
+    }
+  }
+
+  // Scrolling can fire many events per frame; redraw at most once per frame.
+  function queueUpdate() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", queueUpdate);
+  // The page's height also changes without scrolling: switching tabs, opening a
+  // project, closing the intro. Watching the page's size catches all of those.
+  new ResizeObserver(queueUpdate).observe(document.body);
+  update();
+}
 
 // ---------- Personal: one tab per interest ----------
 // Builds a tab button for every <section class="interest">, labeled with its <h3>,

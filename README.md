@@ -22,7 +22,7 @@ Opening `index.html` directly as a file also works, but the Spotify section stay
 
 ## Spotify "now playing"
 
-The site shows what I'm listening to on Spotify, or the last song I played. GitHub Pages can only serve static files, and the Spotify API needs secret keys, so a small Cloudflare Worker (in a separate `now-playing` repository) keeps the secrets, calls Spotify, and returns the song as JSON. `script.js` asks the Worker every 10 seconds while the tab is visible. With JavaScript off, or if the Worker can't be reached, the section stays hidden.
+The site shows what I'm listening to on Spotify, or the last song I played. GitHub Pages can only serve static files, and the Spotify API needs secret keys, so a small Cloudflare Worker (in a separate [`now-playing`](https://github.com/parashie/now-playing) repository) keeps the secrets, calls Spotify, and returns the song as JSON. `script.js` asks the Worker every 10 seconds while the tab is visible. With JavaScript off, or if the Worker can't be reached, the section stays hidden.
 
 ## How it's checked and deployed
 

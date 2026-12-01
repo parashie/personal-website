@@ -7,13 +7,13 @@
   <meta name="description" content="Parash Khanal: Computer Science and Data Analytics student at James Madison University, aiming for data engineering and fintech.">
 
   <!--
-    Icons: the browser tab, and iPhone home screens / iMessage (apple-touch-icon.png).
+    Icons (in images/icons/): the browser tab, and iPhone home screens / iMessage (apple-touch-icon.png).
     Browsers that support SVG (Chrome, Firefox, Edge) use favicon.svg, which stays sharp
     at any size; the others, like Safari, fall back to the PNG.
   -->
-  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="images/icons/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
 
   <!--
     Link previews: the title card shown when the site is pasted into LinkedIn,
@@ -24,7 +24,7 @@
   <meta property="og:title" content="Parash Khanal">
   <meta property="og:description" content="Computer Science and Data Analytics student at James Madison University, aiming for data engineering and fintech.">
   <meta property="og:url" content="https://parashie.github.io/personal-website/">
-  <meta property="og:image" content="https://parashie.github.io/personal-website/og-image.png">
+  <meta property="og:image" content="https://parashie.github.io/personal-website/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Parash Khanal: Computer Science and Data Analytics, James Madison University.">
@@ -66,7 +66,7 @@
 
     <p class="switch">
       <button type="button" data-show="work" aria-pressed="true">Work</button>
-      <button type="button" data-show="real" aria-pressed="false">Personal interests</button>
+      <button type="button" data-show="real" aria-pressed="false">Personal</button>
     </p>
   </header>
 
@@ -92,7 +92,7 @@
           goes through a pull request, automated checks validate the HTML and test every link, and
           merging to main deploys it to GitHub Pages.
         </p>
-        <p class="project-links">
+        <p class="link-buttons">
           <a href="https://github.com/parashie/personal-website">Source</a>
         </p>
       </article>
@@ -117,7 +117,7 @@
           GitHub Projects board, deploying a playable build every sprint. I built the pause and
           game-speed controls and the live squad stats panel, and designed the three playable factions.
         </p>
-        <p class="project-links">
+        <p class="link-buttons">
           <a href="https://chaoaj.github.io/fa26_cs345_team01/">Play it</a>
           <a href="https://github.com/chaoaj/fa26_cs345_team01">Source</a>
         </p>
@@ -131,7 +131,7 @@
           create, read, update and delete for saved lists, persisted in the browser. Responsive from
           phone to desktop, with form validation and full keyboard accessibility.
         </p>
-        <p class="project-links">
+        <p class="link-buttons">
           <a href="https://wanghci-class.github.io/343f26-project-pec/">Try it live</a>
         </p>
       </article>
@@ -172,7 +172,7 @@
           A Tetris clone in Python that models the game board as a 2D list, handling piece movement,
           rotation, collisions and line clears.
         </p>
-        <p class="project-links">
+        <p class="link-buttons">
           <a href="https://github.com/parashie/tetris23">Source</a>
         </p>
       </article>
@@ -237,56 +237,115 @@
 
     <!-- The id stays "real" so links to /#real that are already shared keep working. -->
     <section id="real">
-      <h2>Personal interests</h2>
-      <p>
-        I love photography, and I think cities have amazing stories to tell: in their streets,
-        their buildings, and the people moving through them. Someday I want to move to one and
-        spend my time finding those stories. I also have a deep passion for music. On any given weekend,
-        you can probably find me at a local show. I believe music helps people connect, while being
-        able to tell beautiful narratives and raw emotions.
-      </p>
+      <h2>Personal</h2>
 
-      <h3>Upcoming shows</h3>
+      <!--
+          <section class="interest" id="NAME">
+            <h3>Name</h3>
+            <p>A few sentences about it.</p>
+          </section>
+      -->
+
+      <section class="interest" id="music">
+        <h3>Music</h3>
+        <p>
+          I have a deep passion for music. I believe music helps people connect, while being able to
+          tell beautiful narratives and raw emotions.
+        </p>
+        <p class="link-buttons">
+          <a href="https://www.last.fm/user/pparashh">My Last.fm</a>
+        </p>
+
+        <h4>Artists I really like</h4>
+        <!--
+          Each name links to the artist's Last.fm page. To add one, copy a line and change
+          both the name and the end of the link: spaces become +, e.g. Porter+Robinson.
+        -->
+        <ul class="columns">
+          <li><a href="https://www.last.fm/music/Porter+Robinson">Porter Robinson</a></li>
+          <li><a href="https://www.last.fm/music/Madeon">Madeon</a></li>
+          <li><a href="https://www.last.fm/music/Kuru">Kuru</a></li>
+          <li><a href="https://www.last.fm/music/James+Ivy">James Ivy</a></li>
+          <li><a href="https://www.last.fm/music/King+Krule">King Krule</a></li>
+          <li><a href="https://www.last.fm/music/The+Mar%C3%ADas">The Marías</a></li>
+          <li><a href="https://www.last.fm/music/Frost+Children">Frost Children</a></li>
+          <li><a href="https://www.last.fm/music/Ninajirachi">Ninajirachi</a></li>
+          <li><a href="https://www.last.fm/music/ISOxo">ISOxo</a></li>
+          <li><a href="https://www.last.fm/music/Ecco2k">Ecco2k</a></li>
+          <li><a href="https://www.last.fm/music/Joji">Joji</a></li>
+          <li><a href="https://www.last.fm/music/Xaviersobased">Xaviersobased</a></li>
+        </ul>
+
+        <h4>Album reviews</h4>
+        <!--
+            <article class="review">
+              <img src="images/albums/album-name.jpg" alt="Album cover of ALBUM by ARTIST: a short description of the image" width="96" height="96" loading="lazy">
+              <div>
+                <h5>Album title</h5>
+                <p>Artist · Year</p>
+                <p>What I thought of it.</p>
+              </div>
+            </article>
+        -->
+
+        <article class="review">
+          <img src="images/albums/the-seams.jpg" alt="Album cover of The Seams by James Ivy: a grainy, close-up photo of a smiling face" width="96" height="96" loading="lazy">
+          <div>
+            <h5>The Seams</h5>
+            <p>James Ivy · 2026</p>
+            <p>
+              Emotional, introspective songwriting, with lyrics about relationships that really hit
+              home. My favorites are "Eye for an Eye," "Tear" and "Morphine."
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="interest" id="concerts">
+      <h3>Concerts</h3>
+      <p>On any given weekend, you can probably find me at a local show.</p>
+
+      <h4>Upcoming shows</h4>
 
       <div data-shows="upcoming">
       <p data-no-upcoming hidden>Nothing booked right now. Check back soon.</p>
 
       <article>
-        <h4>Daine</h4>
+        <h5>Daine</h5>
         <p>Elsewhere, Brooklyn, NY · <time datetime="2026-12-06">December 6, 2026</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Ninajirachi</h4>
+        <h5>Ninajirachi</h5>
         <p>The Anthem, Washington, DC · <time datetime="2027-01-16">January 16, 2027</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Alan Walker</h4>
+        <h5>Alan Walker</h5>
         <p>The Anthem, Washington, DC · <time datetime="2027-02-06">February 6, 2027</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>2hollis</h4>
+        <h5>2hollis</h5>
         <p>Pirouette Tour · The Anthem, Washington, DC · <time datetime="2027-02-18">February 18, 2027</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Tiffany Day</h4>
+        <h5>Tiffany Day</h5>
         <p>HALO Tour · BERHTA, Washington, DC · <time datetime="2027-03-12">March 12, 2027</time></p>
         <!-- Notes: -->
       </article>
       </div>
 
-      <h3>Concerts I've been to</h3>
+      <h4>Concerts I've been to</h4>
 
       <div data-shows="past">
       <article>
-        <h4>Toomanystrikers</h4>
+        <h5>Toomanystrikers</h5>
         <p>World Tour · The Fillmore, Silver Spring, MD · <time datetime="2026-11-29">November 29, 2026</time></p>
         <p>
           The music was good, but I was a bit disappointed in the Fillmore's management and the lack
@@ -295,7 +354,7 @@
       </article>
 
       <article>
-        <h4>James Ivy</h4>
+        <h5>James Ivy</h5>
         <p>Songbyrd, Washington, DC · <time datetime="2026-11-22">November 22, 2026</time></p>
         <p>
           Beautiful album. I was so excited to see James Ivy live, especially after listening through
@@ -305,7 +364,7 @@
       </article>
 
       <article>
-        <h4>Frost Children</h4>
+        <h5>Frost Children</h5>
         <p>BERHTA, Washington, DC · <time datetime="2026-11-14">November 14, 2026</time></p>
         <p>
           An amazing performance from the electronic duo. They'd been on my bucket list for a while,
@@ -314,7 +373,7 @@
       </article>
 
       <article>
-        <h4>Juelz</h4>
+        <h5>Juelz</h5>
         <p>Dramatica Tour · BETTE @ BERHTA, Washington, DC · <time datetime="2026-11-13">November 13, 2026</time></p>
         <p>
           A spontaneous show. I bought tickets without really listening to Juelz first, but I was
@@ -324,7 +383,7 @@
       </article>
 
       <article>
-        <h4>Madeon</h4>
+        <h5>Madeon</h5>
         <p>Victory Live · Echostage, Washington, DC · <time datetime="2026-11-07">November 7, 2026</time></p>
         <p>
           Genuinely one of the most life-changing shows I've been to, from the music to the visuals
@@ -333,31 +392,31 @@
       </article>
 
       <article>
-        <h4>Your Arms Are My Cocoon</h4>
+        <h5>Your Arms Are My Cocoon</h5>
         <p>Musical Celebration · dreamhaus, Richmond, VA · <time datetime="2026-10-25">October 25, 2026</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Slayr</h4>
+        <h5>Slayr</h5>
         <p>Half Blood Tour · The National, Richmond, VA · <time datetime="2026-08-30">August 30, 2026</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Xaviersobased</h4>
+        <h5>Xaviersobased</h5>
         <p>Howard Theatre, Washington, DC · <time datetime="2025-12-16">December 16, 2025</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Mico</h4>
+        <h5>Mico</h5>
         <p>The Fantasy Tour · Songbyrd, Washington, DC · <time datetime="2023-11-16">November 16, 2023</time></p>
         <!-- Notes: -->
       </article>
 
       <article>
-        <h4>Joji</h4>
+        <h5>Joji</h5>
         <p>Pandemonium Tour · Capital One Arena, Washington, DC · <time datetime="2023-11-01">November 1, 2023</time></p>
         <p>
           My first concert. I've been a fan of Joji for as long as I can remember, so having his show
@@ -365,6 +424,38 @@
         </p>
       </article>
       </div>
+      </section>
+
+      <section class="interest" id="photography">
+        <h3>Photography</h3>
+        <p>
+          I love photography, and I think cities have amazing stories to tell: in their streets,
+          their buildings, and the people moving through them. Someday I want to move to one and
+          spend my time finding those stories.
+        </p>
+      </section>
+
+      <section class="interest" id="books">
+        <h3>Books</h3>
+        <p>Recently, I've been getting into reading again. Here's what I've read so far.</p>
+
+        <h4>Books I've read</h4>
+
+        <article>
+          <h5>Pachinko</h5>
+          <p>Min Jin Lee</p>
+        </article>
+
+        <article>
+          <h5>Jane Eyre</h5>
+          <p>Charlotte Brontë</p>
+        </article>
+
+        <article>
+          <h5>Frankenstein</h5>
+          <p>Mary Shelley</p>
+        </article>
+      </section>
     </section>
   </main>
 

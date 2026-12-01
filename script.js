@@ -35,15 +35,16 @@ function introSeen() {
 }
 
 // ---------- Section links ----------
-// /#work and /#real open that section directly.
-// Returns "work" or "real" if the URL asks for one, otherwise null.
-function sectionFromUrl() {
-  const name = location.hash.slice(1); // "#real" -> "real"
-  return name === "work" || name === "real" ? name : null;
+// /#work and /#real open that section directly, and an interest's id opens
+// Personal with that tab selected (/#music, /#concerts, /#photography, /#books).
+// The interests aren't known until the page has loaded, so this early check only
+// asks whether the URL names anything at all.
+function linkInUrl() {
+  return location.hash.length > 1; // "#books" -> true, "" or "#" -> false
 }
 
 // Someone following a link to a section wants that content, so skip the intro for them.
-if (!introSeen() && !sectionFromUrl()) {
+if (!introSeen() && !linkInUrl()) {
   root.classList.add("intro");
 }
 
@@ -83,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
   systemDark.addEventListener("change", updateThemeButton);
   updateThemeButton();
 
-  // Work / Personal interests switch
+  // Work / Personal switch
   // (Their ids are "work" and "real": "real" is from when it was called "The real me",
   // kept so links to /#real that were already shared still work.)
   const buttons = document.querySelectorAll("[data-show]");
@@ -113,26 +114,117 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // On load: open the section the URL asks for, or Work by default.
-  const linked = sectionFromUrl();
-  show(linked ?? "work");
-  if (linked) {
-    // The browser may have tried to scroll there before the other section was hidden,
-    // so scroll again now that the layout is final.
-    document.getElementById(linked).scrollIntoView();
+  movePastShows();
+  const interests = setUpInterests();
+
+  // Shows whatever the URL names: #work, #real, or an interest like #books
+  // (Personal, with that tab selected). Anything else shows Work.
+  // Returns true if the URL named something it could show.
+  function openFromUrl() {
+    const name = location.hash.slice(1); // "#books" -> "books"
+
+    if (name === "work" || name === "real") {
+      show(name);
+      // Plain #real shows the first tab, so the back button from #books to #real
+      // goes back to Music, like it looked before.
+      if (name === "real") interests.selectFirst();
+      return true;
+    }
+
+    if (interests.select(name)) {
+      show("real");
+      return true;
+    }
+
+    show("work");
+    return false;
+  }
+
+  // On load: open what the URL asks for, or Work by default.
+  if (openFromUrl()) {
+    // The browser may have tried to scroll there before the other sections were hidden,
+    // so scroll again now that the layout is final. For an interest, scroll to the top
+    // of Personal, so the row of tabs is in view too.
+    const target = document.getElementById(location.hash.slice(1));
+    (target.closest("#real") ?? target).scrollIntoView();
   }
 
   // The URL changed without a page load: the back/forward buttons, or a click on
-  // a link like <a href="#real">. Show whichever section the URL now names.
+  // a link like <a href="#books">. Show whatever the URL now names.
   window.addEventListener("hashchange", () => {
-    const name = sectionFromUrl();
-    if (name) root.classList.remove("intro");
-    show(name ?? "work");
+    if (openFromUrl()) root.classList.remove("intro");
   });
 
-  movePastShows();
   setUpNowPlaying();
 });
+
+// ---------- Personal: one tab per interest ----------
+// Builds a tab button for every <section class="interest">, labeled with its <h3>,
+// and shows one interest at a time, starting with the first. Adding an interest
+// to index.html adds its tab automatically: nothing to change here.
+//
+// Returns two functions for the section links:
+//   select(id): selects the interest with that id; true if one exists, else false.
+//   selectFirst(): selects the first interest.
+function setUpInterests() {
+  const interests = [...document.querySelectorAll(".interest")];
+
+  // One interest (or none) doesn't need tabs, but its link should still work.
+  if (interests.length < 2) {
+    return {
+      select: (id) => interests.some((interest) => interest.id === id),
+      selectFirst() {},
+    };
+  }
+
+  // The row of buttons, styled like the Work / Personal switch.
+  const tabs = document.createElement("p");
+  tabs.className = "switch interest-tabs";
+
+  const buttons = interests.map((interest) => {
+    const heading = interest.querySelector("h3");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    button.setAttribute("aria-controls", interest.id);
+    button.addEventListener("click", () => {
+      select(interest);
+      // Put the interest in the address bar (/#books), like the Work / Personal
+      // switch does, so the link can be shared and the back button works.
+      if (location.hash !== "#" + interest.id) {
+        history.pushState(null, "", "#" + interest.id);
+      }
+    });
+    tabs.append(button);
+
+    // The button now names the interest, so hide the heading from sight
+    // (screen readers still read it).
+    heading.classList.add("visually-hidden");
+    return button;
+  });
+
+  interests[0].before(tabs);
+
+  function select(chosen) {
+    interests.forEach((interest, i) => {
+      interest.hidden = interest !== chosen;
+      buttons[i].setAttribute("aria-pressed", String(interest === chosen));
+    });
+  }
+
+  select(interests[0]);
+
+  return {
+    select(id) {
+      const chosen = interests.find((interest) => interest.id === id);
+      if (chosen) select(chosen);
+      return chosen !== undefined;
+    },
+    selectFirst() {
+      select(interests[0]);
+    },
+  };
+}
 
 // ---------- Concerts: keep "Upcoming shows" up to date ----------
 // Any upcoming show whose date has passed is moved to the top of

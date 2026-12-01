@@ -28,7 +28,7 @@ jobs:
           # LinkedIn rejects automated requests (status 999), so skip it.
           # The link-preview image is a full URL to the live site, so it 404s
           # in the pull request that first adds or renames it. (The local file
-          # og-image.png is still in the repo; this only skips the live URL.)
-          args: --no-progress --exclude "linkedin\.com" --exclude "parashie\.github\.io/personal-website/og-image\.png" "**/*.html"
+          # images/og-image.png is still in the repo; this only skips the live URL.)
+          args: --no-progress --exclude "linkedin\.com" --exclude "parashie\.github\.io/personal-website/images/og-image\.png" "**/*.html"
           fail: true
           failIfEmpty: false

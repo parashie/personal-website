@@ -23,13 +23,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Only the files listed here are published. A new file the page uses
-      # (an image, a font, another page) must be added to this list too.
+      # Only what's listed here is published. The images/ folder goes as a whole
+      # (icons, album covers, the link-preview card, photos), so a new image in it
+      # is published automatically. Any other new file the page uses (a font,
+      # another page) must be added to this list.
       - name: Collect site files
         run: |
           mkdir _site
           cp index.html styles.css script.js _site/
-          cp favicon.svg favicon-48.png apple-touch-icon.png og-image.png _site/
+          cp -r images _site/
 
       - uses: actions/configure-pages@v5
 

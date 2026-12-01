@@ -55,7 +55,8 @@ h3 {
   margin-top: 2rem;
 }
 
-h4 {
+h4,
+h5 {
   font-size: 1rem;
   margin: 0;
 }
@@ -70,25 +71,70 @@ article p {
 
 /* The line under each title (tools, dates, positions, venues):
    a little quieter than the main text. */
-article h4 + p {
+article h4 + p,
+article h5 + p {
   opacity: 0.75;
+}
+
+/* ---------- Personal: interest tabs ----------
+   Each interest is a <section class="interest">. script.js adds a row of tab
+   buttons (styled like the Work / Personal switch) and shows one
+   interest at a time. Without JavaScript, they're all shown in a stack. */
+.interest-tabs {
+  margin: 1rem 0 0.5rem;
+}
+
+/* An album review: cover on the left, title, details and review on the right. */
+.review {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.review img {
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* A list split into two columns, for short items like artist names. */
+.columns {
+  columns: 2;
+  margin-top: 0.5rem;
+}
+
+/* Sub-headings inside an interest, like "Upcoming shows". */
+.interest h4 {
+  font-size: 1.05rem;
+  margin-top: 1.75rem;
+}
+
+/* Once the tabs exist, the tab button already names the interest, so its <h3>
+   is hidden from sight. It stays readable by screen readers, which announce
+   it as the heading of that part of the page. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 small {
   font-size: 0.9375rem;
 }
 
-/* ---------- Project links ----------
-   The row of links under a project's description ("Play it", "Source"):
+/* ---------- Link buttons ----------
+   A row of external links shown as buttons ("Play it", "Source", "My Last.fm"):
    small outlined boxes like the buttons, filled in on hover or keyboard focus. */
-.project-links {
+.link-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.6rem;
 }
 
-.project-links a {
+.link-buttons a {
   font-size: 0.875rem;
   padding: 0.15rem 0.6rem;
   border: 1px solid currentColor;
@@ -97,12 +143,12 @@ small {
 
 /* An arrow after each link to show it goes to another site.
    The text after the "/" is what screen readers say instead: nothing. */
-.project-links a::after {
+.link-buttons a::after {
   content: " ↗" / "";
 }
 
-.project-links a:hover,
-.project-links a:focus-visible {
+.link-buttons a:hover,
+.link-buttons a:focus-visible {
   background: var(--text);
   color: var(--bg);
 }
@@ -115,6 +161,14 @@ button {
   background: none;
   color: inherit;
   cursor: pointer;
+}
+
+/* A row of switch buttons (Work / Personal, and the interest tabs):
+   evenly spaced, wrapping onto a second line on narrow phones. */
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .switch button[aria-pressed="true"] {
@@ -229,7 +283,7 @@ details ul {
 }
 
 /* ---------- Spotify now playing ----------
-   Both versions sit under my name, on Work and Personal interests alike.
+   Both versions sit under my name, on Work and Personal alike.
    The box with album art shows by default. Collapse swaps it for the one-line
    version (script.js sets data-np-collapsed on the page), and Expand swaps back. */
 .now-playing-line {

@@ -282,6 +282,31 @@ details ul {
   margin-top: 0.25rem;
 }
 
+/* ---------- Collapsible projects ----------
+   Each project is a <details>: only its title shows until clicked.
+   Closed projects sit closer together, so the list is easy to scan. */
+article:has(> .project) {
+  margin: 0.6rem 0;
+}
+
+/* The title sits on the same line as the ▸ arrow.
+   (.project makes this beat the "details h4" rule above.) */
+.project summary h4 {
+  display: inline;
+  margin: 0;
+}
+
+/* The tools and dates line: quieter, like the line under other titles. */
+.project summary + p {
+  margin-top: 0.4rem;
+  opacity: 0.75;
+}
+
+/* Breathing room under an open project before the next title. */
+.project[open] {
+  margin-bottom: 1rem;
+}
+
 /* ---------- Spotify now playing ----------
    Both versions sit under my name, on Work and Personal alike.
    The box with album art shows by default. Collapse swaps it for the one-line

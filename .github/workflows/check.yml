@@ -25,10 +25,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: lycheeverse/lychee-action@v2
         with:
-          # LinkedIn rejects automated requests (status 999), so skip it.
+          # LinkedIn (status 999) and Last.fm (status 406, after a few requests)
+          # reject automated requests, so skip them.
           # The link-preview image is a full URL to the live site, so it 404s
           # in the pull request that first adds or renames it. (The local file
           # images/og-image.png is still in the repo; this only skips the live URL.)
-          args: --no-progress --exclude "linkedin\.com" --exclude "parashie\.github\.io/personal-website/images/og-image\.png" "**/*.html"
+          args: --no-progress --exclude "linkedin\.com" --exclude "last\.fm" --exclude "parashie\.github\.io/personal-website/images/og-image\.png" "**/*.html"
           fail: true
           failIfEmpty: false

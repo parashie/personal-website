@@ -95,7 +95,9 @@
           <p>
             The site you're on, hand-built without frameworks and run like a team project: every change
             goes through a pull request, automated checks validate the HTML and test every link, and
-            merging to main deploys it to GitHub Pages.
+            merging to main deploys it to GitHub Pages. Recent additions include a light and dark theme,
+            a live Spotify Now Playing box, concert lists that sort past shows by date, and collapsible
+            project cards.
           </p>
           <p class="link-buttons">
             <a href="https://github.com/parashie/personal-website">Source</a>
@@ -108,15 +110,16 @@
           <summary>
             <h4>
               <span class="project-title">Spotify Now Playing</span>
-              <small class="project-skills">JavaScript, Cloudflare Workers, Spotify Web API, OAuth 2.0 · Since November 2026</small>
+              <small class="project-skills">JavaScript, Cloudflare Workers, Spotify Web API, OAuth 2.0, SQL, Cloudflare D1 · Since November 2026</small>
             </h4>
           </summary>
           <p>
-            The song under my name is live. GitHub Pages can only serve static files, so I built a small
-            serverless backend on Cloudflare Workers that keeps the Spotify credentials out of the browser,
-            refreshes OAuth access tokens and reuses them until they expire, and returns the current or
-            last played song as JSON, with CORS limited to this site. The page checks for a new song every
-            10 seconds while it's open, and hides the section if JavaScript is off or the request fails.
+            A serverless backend on Cloudflare Workers that powers the live song under my name, since
+            GitHub Pages only serves static files. It keeps the Spotify credentials out of the browser,
+            reuses OAuth access tokens until they expire, and returns the current or last played song as
+            JSON, with CORS limited to this site. Every 15 minutes a scheduled job also saves my recent
+            plays to a normalized Cloudflare D1 (SQLite) database, writing only new plays in a single
+            transaction so overlapping runs never save duplicates.
           </p>
           <p class="link-buttons">
             <a href="https://github.com/parashie/now-playing">Source</a>
@@ -133,9 +136,11 @@
             </h4>
           </summary>
           <p>
-            Built by a six-person team in one-week Scrum sprints with user stories, story points and a
-            GitHub Projects board, deploying a playable build every sprint. I built the pause and
-            game-speed controls and the live squad stats panel, and designed the three playable factions.
+            A strategy game built by a six-person team in one-week Scrum sprints, with user stories, story
+            points and a playable build deployed every sprint. I designed the three playable factions and
+            built the pause and game-speed controls, the live squad stats panel, and the crossbow, brawler
+            and rifleman squads with their attack animations. I also made the game fully playable by
+            keyboard, with an arrow-key cursor and shortcuts to click, drag and zoom.
           </p>
           <p class="link-buttons">
             <a href="https://chaoaj.github.io/fa26_cs345_team01/">Play it</a>
@@ -153,12 +158,50 @@
             </h4>
           </summary>
           <p>
-            A team web app that queries the iTunes Search API for artists, albums and tracks, with full
-            create, read, update and delete for saved lists, persisted in the browser. Responsive from
+            A team web app that searches the iTunes Search API for artists, albums and tracks, with full
+            create, read, update and delete for saved lists stored in the browser. It's responsive from
             phone to desktop, with form validation and full keyboard accessibility.
           </p>
           <p class="link-buttons">
             <a href="https://wanghci-class.github.io/343f26-project-pec/">Try it live</a>
+          </p>
+        </details>
+      </article>
+
+      <article>
+        <details class="project">
+          <summary>
+            <h4>
+              <span class="project-title">Education Spending and GDP Analysis</span>
+              <small class="project-skills">R, tidyverse, Quarto, Git · Since October 2026</small>
+            </h4>
+          </summary>
+          <p>
+            A four-person data analysis and visualization project in R and Quarto, using public data on
+            education spending and real GDP. I split the report into one Quarto file per section, with a
+            script that merges them into the final report, so all four of us could write at once in the
+            shared repo. I wrote the data quality section, which cleans and joins the two datasets, and the
+            k-means clustering analysis for one of our follow-up questions using factoextra.
+          </p>
+          <p class="link-buttons">
+            <a href="https://github.com/Cohends/MATH-268-Final">Source</a>
+          </p>
+        </details>
+      </article>
+
+      <article>
+        <details class="project">
+          <summary>
+            <h4>
+              <span class="project-title">Low Birth Weight Risk Factors</span>
+              <small class="project-skills">R, Categorical Data Analysis, Logistic Regression · Since November 2026</small>
+            </h4>
+          </summary>
+          <p>
+            A four-person categorical data analysis of 189 births at Baystate Medical Center in 1986, asking
+            whether a mother's health history affects her baby's birth weight. We use binomial models,
+            hypothesis tests, confidence intervals and two-way tables, and are building toward log-linear
+            models and logistic regression.
           </p>
         </details>
       </article>
@@ -381,7 +424,7 @@
       <article>
         <h5>Daine</h5>
         <p>Elsewhere, Brooklyn, NY · <time datetime="2026-12-06">December 6, 2026</time></p>
-        <!-- Notes: -->
+        <p>This was my first time solo traveling to New York. I fell in love with Daine's music after hearing her song with Ninajirachi. When I spotted her on the Niteharts 2026 lineup, I was sad I couldn't make it to the festival to see her, so I was very excited to finally catch her here. The venue was pleasant and the performance was amazing. Hopefully I'll be able to see her again one day.</p>
       </article>
 
       <article>
